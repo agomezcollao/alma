@@ -1,0 +1,125 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@layer base {
+  html {
+    background-color: var(--color-background-body);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: var(--focus-outline-width, 2px) solid var(--focus-outline-color, var(--color-accent));
+    outline-offset: var(--focus-outline-offset, 2px);
+  }
+}
+
+@layer components {
+  .alma-skip-link {
+    position: fixed;
+    inset-block-start: var(--spacing-3);
+    inset-inline-start: var(--spacing-3);
+    z-index: 60;
+    padding-block: var(--spacing-2);
+    padding-inline: var(--spacing-4);
+    border-radius: var(--radius-element);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-med);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .alma-skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  .alma-wave-bar {
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes almaWaveBreathe {
+      0%,
+      100% {
+        transform: scaleY(0.86);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scaleY(1.1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes almaSignalTravel {
+      0% {
+        stroke-dashoffset: 24;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes almaSosFlash {
+      0%,
+      100% {
+        opacity: 0.45;
+      }
+      15%,
+      25%,
+      40%,
+      55%,
+      75%,
+      85% {
+        opacity: 1;
+      }
+      20%,
+      32%,
+      65%,
+      80% {
+        opacity: 0.35;
+      }
+    }
+
+    .alma-wave-bar-animated {
+      animation: almaWaveBreathe 2.8s var(--ease-standard, ease-in-out) infinite;
+    }
+
+    .alma-wave-bar-animated:nth-child(3n + 1) {
+      animation-delay: 0s;
+    }
+
+    .alma-wave-bar-animated:nth-child(3n + 2) {
+      animation-delay: 0.24s;
+    }
+
+    .alma-wave-bar-animated:nth-child(3n + 3) {
+      animation-delay: 0.48s;
+    }
+
+    .alma-signal-line-animated {
+      stroke-dasharray: 4 4;
+      animation: almaSignalTravel 1.8s linear infinite;
+    }
+
+    .alma-sos-pulse-animated {
+      animation: almaSosFlash 3.6s var(--ease-standard, ease-in-out) infinite;
+    }
+  }
+}
